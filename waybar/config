@@ -4,9 +4,10 @@
     "height": 34,
     "spacing": 0,
     "exclusive": true,
+    "fixed-center": false,
 
-    "modules-left":   ["hyprland/workspaces"],
-    "modules-center": ["hyprland/window"],
+    "modules-left":   ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": [],
     "modules-right":  [
         "network",
         "custom/sep",
@@ -28,8 +29,9 @@
     },
 
     "hyprland/window": {
-        "format": "{}",
-        "max-length": 60
+        "format": "* {}",
+        "max-length": 60,
+        "separate-outputs": true
     },
 
     "custom/sep": {
@@ -39,7 +41,7 @@
 
     "network": {
         "interface": "wl*",
-        "format-wifi":       " ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "format-wifi":       " {essid}  ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
         "format-ethernet":   " {ifname}",
         "format-disconnected": " WiFi: offline",
         "interval": 1,
