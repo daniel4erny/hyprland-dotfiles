@@ -1,12 +1,12 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 28,
+    "height": 34,
     "spacing": 0,
     "exclusive": true,
 
     "modules-left":   ["hyprland/workspaces"],
-    "modules-center": ["clock"],
+    "modules-center": ["hyprland/window"],
     "modules-right":  [
         "network",
         "custom/sep",
@@ -16,7 +16,9 @@
         "custom/sep",
         "cpu",
         "memory",
-        "disk"
+        "disk",
+        "custom/sep",
+        "clock"
     ],
 
     "hyprland/workspaces": {
@@ -37,62 +39,56 @@
 
     "network": {
         "interface": "wl*",
-        "format-wifi":       " {essid}  ↓{bandwidthDownBytes} ↑{bandwidthUpBytes} ",
-        "format-ethernet":   " {ifname} ",
-        "format-disconnected": " WiFi: offline ",
+        "format-wifi":       " ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "format-ethernet":   " {ifname}",
+        "format-disconnected": " WiFi: offline",
         "interval": 1,
         "tooltip-format": "{signalStrength}% signál\n{ipaddr}"
     },
 
     "pulseaudio": {
-        "format":       " VOL {volume}% ",
-        "format-muted": " VOL muted ",
+        "format":       " VOL {volume}%",
+        "format-muted": " VOL muted",
         "on-click":     "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step":  5,
         "tooltip": false
     },
 
     "backlight": {
-        "format": " BRT {percent}% ",
+        "format": " BRT {percent}%",
         "tooltip": false
     },
 
     "battery": {
-        "states": {
-            "warning":  35,
-            "critical": 15
-        },
-        "format":          " BAT {capacity}% ",
-        "format-charging": " BAT {capacity}%^ ",
-        "format-full":     " BAT {capacity}% ",
+        "states": { "warning": 35, "critical": 15 },
+        "format":          " BAT {capacity}%",
+        "format-charging": " BAT {capacity}%",
+        "format-full":     " BAT plná",
         "tooltip": false
     },
 
     "cpu": {
-        "format":   " CPU {usage}% ",
+        "format":   " CPU {usage}%",
         "interval": 1,
-        "states": {
-            "warning":  60,
-            "critical": 85
-        },
+        "states": { "warning": 60, "critical": 85 },
         "tooltip": false
     },
 
     "memory": {
-        "format":   " RAM {used:.1f}G / {total:.1f}G ",
+        "format":   " RAM {used:.1f}G / {total:.1f}G",
         "interval": 1,
         "tooltip": false
     },
 
     "disk": {
-        "format":   " DISK {used} / {total} ",
+        "format":   " DISK {used} / {total}",
         "interval": 30,
         "tooltip": false
     },
 
     "clock": {
-        "format":     " {:%H:%M:%S}  {:%d.%m.%Y} ",
-        "interval":   1,
-        "tooltip":    false
+        "format":   " {:%H:%M:%S}   {:%d.%m.%Y}",
+        "interval": 1,
+        "tooltip":  false
     }
 }
