@@ -1,0 +1,98 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+    "exclusive": true,
+
+    "modules-left":   ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right":  [
+        "network",
+        "custom/sep",
+        "pulseaudio",
+        "backlight",
+        "battery",
+        "custom/sep",
+        "cpu",
+        "memory",
+        "disk"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 60
+    },
+
+    "custom/sep": {
+        "format": " | ",
+        "tooltip": false
+    },
+
+    "network": {
+        "interface": "wl*",
+        "format-wifi":       " {essid}  ↓{bandwidthDownBytes} ↑{bandwidthUpBytes} ",
+        "format-ethernet":   " {ifname} ",
+        "format-disconnected": " WiFi: offline ",
+        "interval": 1,
+        "tooltip-format": "{signalStrength}% signál\n{ipaddr}"
+    },
+
+    "pulseaudio": {
+        "format":       " VOL {volume}% ",
+        "format-muted": " VOL muted ",
+        "on-click":     "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step":  5,
+        "tooltip": false
+    },
+
+    "backlight": {
+        "format": " BRT {percent}% ",
+        "tooltip": false
+    },
+
+    "battery": {
+        "states": {
+            "warning":  35,
+            "critical": 15
+        },
+        "format":          " BAT {capacity}% ",
+        "format-charging": " BAT {capacity}%^ ",
+        "format-full":     " BAT {capacity}% ",
+        "tooltip": false
+    },
+
+    "cpu": {
+        "format":   " CPU {usage}% ",
+        "interval": 1,
+        "states": {
+            "warning":  60,
+            "critical": 85
+        },
+        "tooltip": false
+    },
+
+    "memory": {
+        "format":   " RAM {used:.1f}G / {total:.1f}G ",
+        "interval": 1,
+        "tooltip": false
+    },
+
+    "disk": {
+        "format":   " DISK {used} / {total} ",
+        "interval": 30,
+        "tooltip": false
+    },
+
+    "clock": {
+        "format":     " {:%H:%M:%S}  {:%d.%m.%Y} ",
+        "interval":   1,
+        "tooltip":    false
+    }
+}
